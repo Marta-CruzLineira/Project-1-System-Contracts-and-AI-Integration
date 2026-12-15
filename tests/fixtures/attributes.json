@@ -1,0 +1,15 @@
+{
+  "DEMO-TEE": {"garment_type": "t_shirt", "construction": "knitted", "gender": "men",
+               "short_description": "Navy short-sleeve crew-neck T-shirt, plain jersey.", "confidence": "high"},
+  "DEMO-JEANS": {"garment_type": "trousers", "construction": "woven", "gender": "women",
+                 "short_description": "Blue straight-leg denim jeans, five pockets.", "confidence": "high"},
+  "DEMO-DRESS": {"garment_type": "dress", "construction": "knitted", "gender": "unisex",
+                 "short_description": "Black sleeveless knee-length jersey dress.", "confidence": "medium"},
+  "DEMO-NO-MATERIAL": {"garment_type": "shirt_blouse", "construction": "woven", "gender": "men",
+                       "short_description": "White long-sleeve button-down shirt.", "confidence": "high"},
+  "DEMO-UNCERTAIN": {"garment_type": "coat", "construction": "uncertain", "gender": "women",
+                     "short_description": "Grey hip-length hooded coat with zip.", "confidence": "low"},
+  "DEMO-BAD-JSON": "Sure! The garment is a T-shirt: {\"garment_type\": \"t_shirt\"",
+  "DEMO-MISSING-FIELD": {"garment_type": "sweater", "construction": "knitted",
+                         "short_description": "Red crew-neck cable-knit pullover.", "confidence": "high"}
+}

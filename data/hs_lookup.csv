@@ -1,0 +1,183 @@
+construction,garment_type,gender,fibre_group,hs_code,heading_text,verified
+knitted,coat,men,cotton,610120,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,wool,610190,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,cashmere,610190,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,silk,610190,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,synthetic,610130,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,artificial,610130,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,men,other,610190,"6101 Men's/boys' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,cotton,610220,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,wool,610210,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,cashmere,610210,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,silk,610290,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,synthetic,610230,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,artificial,610230,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,coat,women,other,610290,"6102 Women's/girls' overcoats, anoraks, windcheaters, knitted",no
+knitted,jacket,men,cotton,610332,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,wool,610331,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,cashmere,610331,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,silk,610339,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,synthetic,610333,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,artificial,610339,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,jacket,men,other,610339,"6103.3 Men's/boys' jackets and blazers, knitted",no
+knitted,trousers,men,cotton,610342,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,wool,610341,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,cashmere,610341,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,silk,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,synthetic,610343,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,artificial,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,trousers,men,other,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,cotton,610342,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,wool,610341,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,cashmere,610341,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,silk,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,synthetic,610343,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,artificial,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,shorts,men,other,610349,"6103.4 Men's/boys' trousers and shorts, knitted",no
+knitted,jacket,women,cotton,610432,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,wool,610431,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,cashmere,610431,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,silk,610439,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,synthetic,610433,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,artificial,610439,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,jacket,women,other,610439,"6104.3 Women's/girls' jackets and blazers, knitted",no
+knitted,dress,women,cotton,610442,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,wool,610441,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,cashmere,610441,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,silk,610449,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,synthetic,610443,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,artificial,610444,"6104.4 Women's/girls' dresses, knitted",no
+knitted,dress,women,other,610449,"6104.4 Women's/girls' dresses, knitted",no
+knitted,skirt,women,cotton,610452,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,wool,610451,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,cashmere,610451,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,silk,610459,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,synthetic,610453,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,artificial,610459,"6104.5 Women's/girls' skirts, knitted",no
+knitted,skirt,women,other,610459,"6104.5 Women's/girls' skirts, knitted",no
+knitted,trousers,women,cotton,610462,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,wool,610461,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,cashmere,610461,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,silk,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,synthetic,610463,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,artificial,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,trousers,women,other,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,cotton,610462,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,wool,610461,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,cashmere,610461,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,silk,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,synthetic,610463,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,artificial,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shorts,women,other,610469,"6104.6 Women's/girls' trousers and shorts, knitted",no
+knitted,shirt_blouse,men,cotton,610510,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,wool,610590,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,cashmere,610590,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,silk,610590,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,synthetic,610520,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,artificial,610520,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,men,other,610590,"6105 Men's/boys' shirts, knitted",no
+knitted,shirt_blouse,women,cotton,610610,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,wool,610690,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,cashmere,610690,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,silk,610690,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,synthetic,610620,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,artificial,610620,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,shirt_blouse,women,other,610690,"6106 Women's/girls' blouses and shirts, knitted",no
+knitted,t_shirt,any,cotton,610910,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,wool,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,cashmere,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,silk,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,synthetic,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,artificial,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,t_shirt,any,other,610990,"6109 T-shirts, singlets and other vests, knitted",no
+knitted,sweater,any,cotton,611020,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,wool,611011,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,cashmere,611012,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,silk,611090,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,synthetic,611030,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,artificial,611030,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+knitted,sweater,any,other,611090,"6110 Jerseys, pullovers, cardigans, sweatshirts, knitted",no
+woven,coat,men,cotton,620130,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,wool,620120,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,cashmere,620120,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,silk,620190,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,synthetic,620140,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,artificial,620140,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,men,other,620190,"6201 Men's/boys' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,cotton,620230,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,wool,620220,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,cashmere,620220,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,silk,620290,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,synthetic,620240,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,artificial,620240,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,coat,women,other,620290,"6202 Women's/girls' overcoats, anoraks, windcheaters, woven (HS2022 subheadings)",no
+woven,jacket,men,cotton,620332,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,wool,620331,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,cashmere,620331,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,silk,620339,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,synthetic,620333,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,artificial,620339,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,jacket,men,other,620339,"6203.3 Men's/boys' jackets and blazers, woven",no
+woven,trousers,men,cotton,620342,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,wool,620341,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,cashmere,620341,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,silk,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,synthetic,620343,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,artificial,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,trousers,men,other,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,cotton,620342,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,wool,620341,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,cashmere,620341,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,silk,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,synthetic,620343,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,artificial,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,shorts,men,other,620349,"6203.4 Men's/boys' trousers and shorts, woven",no
+woven,jacket,women,cotton,620432,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,wool,620431,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,cashmere,620431,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,silk,620439,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,synthetic,620433,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,artificial,620439,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,jacket,women,other,620439,"6204.3 Women's/girls' jackets and blazers, woven",no
+woven,dress,women,cotton,620442,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,wool,620441,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,cashmere,620441,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,silk,620449,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,synthetic,620443,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,artificial,620444,"6204.4 Women's/girls' dresses, woven",no
+woven,dress,women,other,620449,"6204.4 Women's/girls' dresses, woven",no
+woven,skirt,women,cotton,620452,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,wool,620451,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,cashmere,620451,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,silk,620459,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,synthetic,620453,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,artificial,620459,"6204.5 Women's/girls' skirts, woven",no
+woven,skirt,women,other,620459,"6204.5 Women's/girls' skirts, woven",no
+woven,trousers,women,cotton,620462,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,wool,620461,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,cashmere,620461,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,silk,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,synthetic,620463,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,artificial,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,trousers,women,other,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,cotton,620462,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,wool,620461,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,cashmere,620461,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,silk,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,synthetic,620463,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,artificial,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shorts,women,other,620469,"6204.6 Women's/girls' trousers and shorts, woven",no
+woven,shirt_blouse,men,cotton,620520,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,wool,620590,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,cashmere,620590,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,silk,620590,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,synthetic,620530,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,artificial,620530,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,men,other,620590,"6205 Men's/boys' shirts, woven",no
+woven,shirt_blouse,women,cotton,620630,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,wool,620620,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,cashmere,620620,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,silk,620610,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,synthetic,620640,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,artificial,620640,"6206 Women's/girls' blouses and shirts, woven",no
+woven,shirt_blouse,women,other,620690,"6206 Women's/girls' blouses and shirts, woven",no

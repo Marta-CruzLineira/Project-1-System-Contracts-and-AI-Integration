@@ -1,0 +1,121 @@
+"""Build the source-system export from Hugging Face `Marqo/KAGL` (licence: MIT on the card).
+
+Writes:
+  samples/images/<item_id>.jpg
+  samples/items.json            C1 records (declared_material from material_overrides.csv)
+  samples/labels.csv            ground truth template, filled in by hand
+  samples/SOURCE.md             dataset name, revision, licence, selection
+
+Usage:
+  pip install -e ".[dataset]"
+  python scripts/export_hf_dataset.py --per-type 4 --non-garments 5 --revision <commit-sha>
+
+KAGL has no fibre or knitted/woven data. Those are labelled by hand in labels.csv.
+Not run inside the course container (no Hugging Face access there): run it locally.
+"""
+
+import argparse
+import csv
+import json
+import random
+from pathlib import Path
+
+DATASET = "Marqo/KAGL"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "samples"
+
+# KAGL category3 (article type) -> our garment_type. Anything else is skipped.
+TYPE_MAP = {
+    "Tshirts": "t_shirt",
+    "Tops": "t_shirt",
+    "Shirts": "shirt_blouse",
+    "Sweaters": "sweater",
+    "Sweatshirts": "sweater",
+    "Jackets": "jacket",
+    "Blazers": "jacket",
+    "Rain Jacket": "coat",
+    "Trousers": "trousers",
+    "Jeans": "trousers",
+    "Track Pants": "trousers",
+    "Shorts": "shorts",
+    "Skirts": "skirt",
+    "Dresses": "dress",
+}
+GENDER_MAP = {"Men": "men", "Boys": "men", "Women": "women", "Girls": "women", "Unisex": "unisex"}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--per-type", type=int, default=4, help="garments per garment_type")
+    ap.add_argument("--non-garments", type=int, default=5)
+    ap.add_argument("--revision", default="main", help="pin a commit sha for reproducibility")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--scan", type=int, default=6000, help="rows to scan from the stream")
+    args = ap.parse_args()
+
+    from datasets import load_dataset  # optional dependency
+
+    ds = load_dataset(DATASET, split="data", streaming=True, revision=args.revision)
+    rng = random.Random(args.seed)
+    buckets: dict[str, list[dict]] = {t: [] for t in set(TYPE_MAP.values())}
+    non_garments: list[dict] = []
+    for i, row in enumerate(ds):
+        if i >= args.scan:
+            break
+        gtype = TYPE_MAP.get(row.get("category3"))
+        if row.get("category1") == "Apparel" and gtype and row.get("gender") in GENDER_MAP:
+            buckets[gtype].append(row)
+        elif row.get("category1") in ("Footwear", "Accessories"):
+            non_garments.append(row)
+
+    chosen = []
+    for gtype, rows in sorted(buckets.items()):
+        chosen += [(gtype, r) for r in rng.sample(rows, min(args.per_type, len(rows)))]
+    chosen += [("not_a_garment", r) for r in rng.sample(non_garments, args.non_garments)]
+
+    overrides = {}
+    ov_path = OUT / "material_overrides.csv"
+    if ov_path.exists():
+        overrides = {r["item_id"]: r["declared_material"] for r in csv.DictReader(ov_path.open())}
+
+    (OUT / "images").mkdir(parents=True, exist_ok=True)
+    items, labels = [], []
+    for gtype, row in chosen:
+        item_id = str(row["item_ID"])
+        rel = f"images/{item_id}.jpg"
+        row["image"].convert("RGB").save(OUT / rel, "JPEG", quality=90)
+        rec = {"item_id": item_id, "image_paths": [rel]}
+        if overrides.get(item_id):
+            rec["declared_material"] = overrides[item_id]
+        items.append(rec)
+        labels.append(
+            {
+                "item_id": item_id,
+                "kagl_category3": row.get("category3"),
+                "kagl_gender": row.get("gender"),
+                "expected_garment_type": gtype,
+                "expected_gender": GENDER_MAP.get(row.get("gender"), "unknown"),
+                "expected_construction": "",  # fill by hand: knitted / woven
+                "declared_material": overrides.get(item_id, ""),  # fill by hand or leave empty
+                "expected_hs_code": "",  # fill by hand, verified against WCO HS 2022
+            }
+        )
+
+    (OUT / "items.json").write_text(json.dumps(items, indent=2))
+    with (OUT / "labels.csv").open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(labels[0]))
+        w.writeheader()
+        w.writerows(labels)
+    (OUT / "SOURCE.md").write_text(
+        f"# Source data\n\n- Dataset: https://huggingface.co/datasets/{DATASET}\n"
+        f"- Revision: `{args.revision}`\n- Licence: MIT (dataset card). The card states Marqo does "
+        "not own the data; it originates from the Kaggle 'Fashion Product Images' dataset "
+        "(Param Aggarwal).\n- Selection: seed "
+        f"{args.seed}, {args.per_type} per garment type, {args.non_garments} non-garments, "
+        f"first {args.scan} rows scanned.\n- Images are not committed (see .gitignore).\n"
+    )
+    print(f"wrote {len(items)} items to {OUT / 'items.json'}")
+
+
+if __name__ == "__main__":
+    main()
