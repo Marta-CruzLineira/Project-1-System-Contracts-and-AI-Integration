@@ -96,7 +96,7 @@ def classify(
     elif attrs.gender in ("men", "women"):
         gender_key = attrs.gender
     elif attrs.gender == "unisex":
-        # HS Ch. 61 Note 9 / Ch. 62 Note 8: not identifiable as men's -> women's heading.
+        # HS Ch. 61 Note 9 / Ch. 62 Note 9: not identifiable as men's -> women's heading.
         gender_key = "women"
         reasons.append("gender_unisex_note9")
     else:

@@ -146,7 +146,7 @@ Maximum LLM calls per item: **2** (first call + one repair). The repair message 
 This step is plain code (`src/garment_hs/lookup.py`) and is fully unit-tested without an LLM.
 
 1. **Material group.** `declared_material` → fibre group via a fixed map: `cotton`→cotton; `wool`→wool; `cashmere`→cashmere; `silk`→silk; `polyester`, `polyamide`, `acrylic`, `elastane`→synthetic; `viscose`, `modal`, `lyocell`→artificial; `linen`, `other`→other. Not declared → `none`.
-2. **Gender rule.** For headings that are split by gender: `unisex` → women's heading (HS Chapter 61 Note 9 / Chapter 62 Note 8: garments that cannot be identified as men's or women's go to women's), and a review reason is added. For gender-neutral headings (6109 T-shirts, 6110 sweaters) gender is ignored.
+2. **Gender rule.** For headings that are split by gender: `unisex` → women's heading (HS Chapter 61 Note 9 / Chapter 62 Note 9: garments that cannot be identified as men's or women's go to women's), and a review reason is added. For gender-neutral headings (6109 T-shirts, 6110 sweaters) gender is ignored.
 3. **Lookup.** Key = `construction | garment_type | gender | fibre_group`. A key with no row gives no code (for example a woven T-shirt or a men's skirt).
 4. **Code check.** The code found must match `^(61|62)\d{4}$`, exist in the table, and its chapter must match the construction (61 = knitted, 62 = woven). Failing this is a bug in our table → `HS_CODE_INVALID`, nothing is sent.
 5. **Status.** `needs_review` if **any** reason below applies, otherwise `classified`.

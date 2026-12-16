@@ -33,7 +33,7 @@ Full detail, examples and error codes: `docs/contracts.md`. Schemas: `contracts/
 1. **One LLM call site:** `src/garment_hs/llm.py`. No other module imports an LLM SDK.
 2. **No agents, no MCP, no RAG, no tool use.** The LLM gets a fixed prompt and the images. Nothing else.
 3. **The LLM never sees** `item_id`, `declared_material` or file names, and its output schema has `additionalProperties: false`. An `hs_code`, `material` or ID in LLM output is a contract violation (`LLM_INVALID_VALUE`), not a hint.
-4. **HS codes come only from `data/hs_lookup.csv`.** Never write an HS code anywhere else in code, prompts or tests except as test expectations that are read from the table. Never add codes from memory: verify against WCO HS 2022 and set `verified = yes`.
+4. **HS codes come only from `data/hs_lookup.csv`.** Never write an HS code anywhere else in code, prompts or tests except as test expectations that are read from the table. Never add codes from memory: after any change run `python scripts/verify_hs_table.py docs/sources/wco_hs2022_ch61.txt docs/sources/wco_hs2022_ch62.txt` (must report 0 problems).
 5. **HS codes are 6-digit strings**, never integers, never with dots.
 6. **Unknown stays unknown.** No fallback may invent a material, gender, construction or code. Uncertain → `needs_review` with a reason.
 7. **Status is computed by code** (`lookup.py`), never taken from the LLM.

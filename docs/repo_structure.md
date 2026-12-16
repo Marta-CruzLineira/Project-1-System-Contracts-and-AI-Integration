@@ -13,6 +13,8 @@ garment-hs/
 │   ├── contracts.md              # C1 input, C2 LLM, C3 output, error codes, evidence
 │   ├── repo_structure.md         # this file
 │   ├── success_criteria.md       # S1-S14, test set, scope limits
+│   ├── hs_verification.md        # HS table checked against WCO HS 2022
+│   ├── sources/                  # official WCO chapter 61/62 text
 │   ├── system_flow.md            # zones, steps, trust boundaries TB1-TB5
 │   ├── flow.mmd                  # diagram source
 │   └── flow.png                  # rendered diagram
@@ -61,7 +63,7 @@ Columns: `construction, garment_type, gender, fibre_group, hs_code, heading_text
 Key: `construction | garment_type | gender | fibre_group` (unique). 182 rows, 86 distinct codes.
 `gender = any` is used for headings that are not split by gender (6109, 6110).
 
-> **Verify before use.** The codes were drafted from the HS 2022 structure and every row has `verified = no`. Before Day 4, check each 6-digit code against the official WCO HS 2022 nomenclature (or your national tariff's HS 2022 columns) and set `verified = yes`. The 6201/6202 coat codes follow the HS 2022 restructuring (6201.20/.30/.40/.90), which differs from HS 2017.
+> **Verified.** All 182 rows were checked against the official WCO HS 2022 text of chapters 61 and 62 on 2026-12-16 (`verified = yes`). See `docs/hs_verification.md` and `scripts/verify_hs_table.py`.
 
 How fibres map to groups (`declared_material` → `fibre_group`): cotton→cotton; wool→wool; cashmere→cashmere; silk→silk; polyester, polyamide, acrylic, elastane→synthetic; viscose, modal, lyocell→artificial; linen, other→other.
 
