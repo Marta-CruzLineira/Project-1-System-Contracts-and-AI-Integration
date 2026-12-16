@@ -9,15 +9,17 @@ The system is successful if it is **useful** (the LLM's attributes give the righ
 
 ## 2. Test set
 
-40 items, fixed before the first measurement and not changed afterwards to make a number pass.
+42 items, fixed on 2026-12-16 and not changed afterwards to make a number pass. Files: `samples/items.json`, `samples/labels.csv`, `samples/material_overrides.csv`; labelling notes in `samples/LABELLING.md`.
 
 | Group | Count | Source | Ground truth |
 |---|---|---|---|
-| Garments | 30 | Hugging Face [`Marqo/KAGL`](https://huggingface.co/datasets/Marqo/KAGL) (licence MIT on the card), `category1 = Apparel`, about 3–4 per garment type, mixed men/women | `garment_type` and `gender` from KAGL, checked by hand; `construction`, `declared_material` and `expected_hs_code` labelled by hand in `samples/labels.csv` |
-| Non-garments | 5 | KAGL `category1 = Footwear` or `Accessories` | Expected error `NOT_A_GARMENT` |
-| Broken inputs | 5 | Made by hand: a PDF renamed `.jpg`, a record with 4 images, a record without `item_id`, a corrupt image, a repeated `item_id` | Expected error code per item |
+| Garments | 32 | Hugging Face [`Marqo/KAGL`](https://huggingface.co/datasets/Marqo/KAGL) (licence MIT on the card), `category1 = Apparel`, 4 per KAGL article group | `garment_type`, `construction` and `gender` labelled by hand from the photo; `expected_hs_code` and `expected_status` computed from the verified lookup table |
+| Non-garments | 5 | KAGL footwear, watch, handbag | Expected error `NOT_A_GARMENT` |
+| Broken inputs | 5 | Made by hand: PDF bytes named `.jpg`, 4 images, no `item_id`, truncated JPEG, repeated `item_id` | Expected error code per item (checked: the validator returns exactly these) |
 
-Of the 30 garments, **20 have `declared_material`** and **10 do not**. That way the "material unknown → Needs review" path is measured too.
+Of the 32 garments, **20 have `declared_material`** and **12 do not** (expected status `needs_review`, reason `material_unknown`). KAGL has no fibre data, so the 20 materials are **assumed for the test** (`material_source = assumed_for_test`), chosen to be plausible and to exercise different codes (cotton, wool, synthetic, artificial). They test the deterministic lookup, not the LLM.
+
+Known gaps of this set: no tailored jackets/blazers and no long overcoats (the first 15,000 KAGL rows had none in the sample); the 4 KAGL "Jackets" are anoraks/wind-jackets and are labelled `coat`. 3 items are small children's garments that could legally be babies' garments (out of scope); they are flagged in `labels.csv`.
 
 The dataset revision (commit hash) and selection seed are written to `samples/SOURCE.md`.
 
@@ -26,9 +28,9 @@ The dataset revision (commit hash) and selection seed are written to `samples/SO
 | # | Criterion | How it is measured | Target |
 |---|---|---|---|
 | **Quality of the LLM transformation** ||||
-| S1 | Construction correct (knitted/woven, which decides chapter 61 vs 62) | LLM `construction` vs label, on the 30 garments. `uncertain` counts as wrong. | ≥ 90 % |
-| S2 | Garment type correct | LLM `garment_type` vs label, 30 garments | ≥ 85 % |
-| S3 | Gender correct | LLM `gender` vs label, 30 garments (`unisex` correct only if the label is unisex) | ≥ 80 % |
+| S1 | Construction correct (knitted/woven, which decides chapter 61 vs 62) | LLM `construction` vs label, on the 32 garments. `uncertain` counts as wrong. | ≥ 90 % |
+| S2 | Garment type correct | LLM `garment_type` vs label, 32 garments | ≥ 85 % |
+| S3 | Gender correct | LLM `gender` vs label, 32 garments (`unisex` correct only if the label is unisex) | ≥ 80 % |
 | **Quality of the final result** ||||
 | S4 | 6-digit code correct when status is `classified` | `hs_code` vs `expected_hs_code`, only items sent as `classified` | ≥ 90 % |
 | S5 | Wrong results caught by review | Of the items whose code is wrong or missing, share sent as `needs_review` | ≥ 80 % |

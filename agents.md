@@ -79,7 +79,7 @@ ruff check . && ruff format --check .
 
 Full definitions, test set and measurement method: `docs/success_criteria.md`. Flow and trust boundaries: `docs/system_flow.md`.
 
-Headline targets on 40 `Marqo/KAGL` items: construction correct ≥ 90 % (S1), code correct when `classified` ≥ 90 % (S4), wrong results caught by review ≥ 80 % (S5), **0 invalid or invented codes sent** (S7), 100 % of broken inputs rejected with the right code (S8), same item 3 times → exactly 1 record (S9), ≤ 2 LLM calls per item (S11), 0 items without evidence (S13).
+Headline targets on the 42-item test set: construction correct ≥ 90 % (S1), code correct when `classified` ≥ 90 % (S4), wrong results caught by review ≥ 80 % (S5), **0 invalid or invented codes sent** (S7), 100 % of broken inputs rejected with the right code (S8), same item 3 times → exactly 1 record (S9), ≤ 2 LLM calls per item (S11), 0 items without evidence (S13).
 
 ## Definition of done
 

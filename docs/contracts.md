@@ -96,7 +96,7 @@ Checks run in this order and stop at the first failure. A rejected record **neve
 
 | Field | Type | Allowed values | Meaning |
 |---|---|---|---|
-| `garment_type` | string | `t_shirt`, `shirt_blouse`, `sweater`, `coat`, `jacket`, `trousers`, `shorts`, `skirt`, `dress`, `other`, `not_a_garment` | `t_shirt` includes tops/vests; `sweater` includes pullovers, cardigans, sweatshirts; `coat` includes anoraks, windcheaters; `jacket` includes blazers. `other` = a garment outside the list (underwear, swimwear, suit…). `not_a_garment` = shoes, bags, accessories, or no clear garment. |
+| `garment_type` | string | `t_shirt`, `shirt_blouse`, `sweater`, `coat`, `jacket`, `trousers`, `shorts`, `skirt`, `dress`, `other`, `not_a_garment` | `t_shirt` includes tops/vests; `sweater` includes pullovers, cardigans, sweatshirts; `coat` includes anoraks, windcheaters and **padded, quilted, wind, rain and track jackets** (HS 61.01/62.01); `jacket` means only **tailored jackets and blazers** (the suit-type jackets of 61.03/61.04/62.03/62.04). `other` = a garment outside the list (underwear, swimwear, suit…). `not_a_garment` = shoes, bags, accessories, or no clear garment. |
 | `construction` | string | `knitted`, `woven`, `uncertain` | Knitted (jersey, rib, fleece, knitwear) vs. woven (denim, poplin, twill, chiffon). |
 | `gender` | string | `men`, `women`, `unisex`, `unknown` | `men` = men's or boys'; `women` = women's or girls'. |
 | `short_description` | string | 10–200 chars | Type, colour, neckline, sleeves, closure, fit. No brand, no material claims. |

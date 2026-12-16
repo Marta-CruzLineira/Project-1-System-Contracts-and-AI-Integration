@@ -5,12 +5,60 @@
   "description": "C2. The only thing the LLM may return. No hs_code, no material, no ids: additionalProperties=false turns any of them into LLM_INVALID_VALUE.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["garment_type", "construction", "gender", "short_description", "confidence"],
+  "required": [
+    "garment_type",
+    "construction",
+    "gender",
+    "short_description",
+    "confidence"
+  ],
   "properties": {
-    "garment_type": { "type": "string", "enum": ["t_shirt", "shirt_blouse", "sweater", "coat", "jacket", "trousers", "shorts", "skirt", "dress", "other", "not_a_garment"] },
-    "construction": { "type": "string", "enum": ["knitted", "woven", "uncertain"] },
-    "gender": { "type": "string", "enum": ["men", "women", "unisex", "unknown"] },
-    "short_description": { "type": "string", "minLength": 10, "maxLength": 200 },
-    "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+    "garment_type": {
+      "type": "string",
+      "enum": [
+        "t_shirt",
+        "shirt_blouse",
+        "sweater",
+        "coat",
+        "jacket",
+        "trousers",
+        "shorts",
+        "skirt",
+        "dress",
+        "other",
+        "not_a_garment"
+      ],
+      "description": "t_shirt: T-shirts, tops, vests. shirt_blouse: shirts, blouses, tunics with a placket. sweater: pullovers, cardigans, sweatshirts, hoodies. coat: overcoats, anoraks and padded, quilted, wind, rain or track jackets (61.01/62.01). jacket: tailored jackets and blazers only. other: a garment outside this list. not_a_garment: shoes, bags, accessories."
+    },
+    "construction": {
+      "type": "string",
+      "enum": [
+        "knitted",
+        "woven",
+        "uncertain"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "men",
+        "women",
+        "unisex",
+        "unknown"
+      ]
+    },
+    "short_description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
   }
 }

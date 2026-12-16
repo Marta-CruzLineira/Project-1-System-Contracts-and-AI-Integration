@@ -35,7 +35,7 @@ TYPE_MAP = {
     "Shirts": "shirt_blouse",
     "Sweaters": "sweater",
     "Sweatshirts": "sweater",
-    "Jackets": "jacket",
+    "Jackets": "coat",  # KAGL jackets are mostly padded/wind/track jackets = 61.01/62.01
     "Blazers": "jacket",
     "Rain Jacket": "coat",
     "Trousers": "trousers",
