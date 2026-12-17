@@ -1,0 +1,3 @@
+09:03:04 INFO    garment_hs: run 2026-12-17T09-03-04Z_75fe20: model=fixture prompt=fixture table=a26bbd180033
+09:03:04 INFO    garment_hs.pipeline: loaded items_down.json: 1 valid, 0 rejected at input
+09:03:08 WARNING garment_hs.pipeline: item DOWN-1 rejected: DESTINATION_UNAVAILABLE gave up after 4 attempts: HTTP 503

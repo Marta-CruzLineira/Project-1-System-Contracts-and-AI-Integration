@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-17T09-03-03Z_d5ee69",
+  "outcomes": {
+    "rejected": 12
+  },
+  "error_codes": {
+    "DUPLICATE_ITEM": 6,
+    "MISSING_FIELD": 1,
+    "INVALID_IMAGE_COUNT": 1,
+    "INVALID_FILE_TYPE": 2,
+    "LLM_INVALID_JSON": 1,
+    "LLM_MISSING_FIELD": 1
+  },
+  "items": 12,
+  "contracts_version": "2.0",
+  "table_version": "a26bbd180033",
+  "prompt_version": "fixture",
+  "model": "fixture"
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-17T09-03-04Z_75fe20",
+  "outcomes": {
+    "rejected": 1
+  },
+  "error_codes": {
+    "DESTINATION_UNAVAILABLE": 1
+  },
+  "items": 1,
+  "contracts_version": "2.0",
+  "table_version": "a26bbd180033",
+  "prompt_version": "fixture",
+  "model": "fixture"
+}

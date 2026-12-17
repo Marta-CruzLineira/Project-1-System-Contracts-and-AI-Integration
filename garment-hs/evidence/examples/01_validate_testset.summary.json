@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-12-17T09-03-00Z_1646e5",
+  "outcomes": {
+    "valid": 37,
+    "rejected": 5
+  },
+  "error_codes": {
+    "INVALID_FILE_TYPE": 1,
+    "INVALID_IMAGE_COUNT": 1,
+    "MISSING_FIELD": 1,
+    "INVALID_IMAGE": 1,
+    "DUPLICATE_ITEM": 1
+  },
+  "items": 42,
+  "contracts_version": "2.0",
+  "mode": "validate-only"
+}

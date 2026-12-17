@@ -1,0 +1,43 @@
+item_id,kagl_category3,kagl_gender,kagl_text,group,expected_garment_type,expected_construction,expected_gender,declared_material,material_source,expected_hs_code,expected_status,expected_reasons,expected_error,labeller_confidence,note
+16567,Dresses,Women,AND by Anita Dongre Women Printed Red Dresses,garment,dress,woven,women,polyester,assumed_for_test,620443,classified,,,medium,Structured printed sheath dress with darts and waistband.
+27225,Dresses,Girls,Doodle Girls Printed Pink Dress,garment,dress,woven,women,cotton,assumed_for_test,620442,classified,,,medium,Girls' printed dress. Child size; assumed taller than 86 cm (not babies).
+12830,Dresses,Women,Ant Kids Peaceful Day Green Dresses,garment,dress,knitted,women,,,,needs_review,material_unknown,,medium,Girls' jersey dress with ruffle hem. Small child size; could be babies' (61.11) if body height <= 86 cm.
+25971,Dresses,Women,Femella Women Black Dress,garment,dress,woven,women,viscose,assumed_for_test,620444,classified,,,medium,Black woven sheath dress. Viscose chosen to test the artificial-fibre dress code.
+15321,Jackets,Men,Nike Men Solid Black Jackets,garment,coat,woven,men,polyester,assumed_for_test,620140,classified,,,high,"KAGL says Jacket, but a hooded padded wind-jacket is heading 62.01 (anoraks, wind-jackets), not 62.03 jackets."
+19246,Jackets,Men,Puma Men Foundation Padded Blue Jacket,garment,coat,woven,men,polyamide,assumed_for_test,620140,classified,,,high,"Padded puffer jacket = anorak type, heading 62.01."
+13092,Jackets,Men,ADIDAS Men Bnce T-Top White Jackets,garment,coat,knitted,men,,,,needs_review,material_unknown,,low,adidas track top ('T-Top'). Looks like knitted tricot but could be woven; could also be read as a zip sweatshirt (61.10). Ambiguous on purpose.
+17899,Jackets,Men,Nike Men Casual Black Jacket,garment,coat,woven,men,,,,needs_review,material_unknown,,high,"Quilted shiny puffer = anorak type, heading 62.01."
+18889,Shirts,Women,Arrow Woman Sylvia Blue Shirt,garment,shirt_blouse,woven,women,cotton,assumed_for_test,620630,classified,,,high,Women's oxford shirt.
+14715,Shirts,Men,Indigo Nation Men Formal Shirt White Shirts,garment,shirt_blouse,woven,men,cotton,assumed_for_test,620520,classified,,,high,Men's short-sleeve formal shirt.
+22467,Shirts,Men,Timberland Men Olive Vintage Rugged Shirt,garment,shirt_blouse,woven,men,,,,needs_review,material_unknown,,high,Men's utility shirt with flap pockets.
+17564,Shirts,Men,Mark Taylor Men Black & White Striped Shirt,garment,shirt_blouse,woven,men,,,,needs_review,material_unknown,,high,Men's striped formal shirt.
+1619,Shorts,Men,Reebok Men Micro Shorts Grey and White,garment,shorts,woven,men,polyester,assumed_for_test,620343,classified,,,high,"Sports shorts, woven micro fabric."
+15334,Shorts,Men,Nike Men Solid Black Shorts,garment,shorts,woven,men,polyester,assumed_for_test,620343,classified,,,high,"Running shorts, woven."
+1981,Shorts,Women,Puma Women's Island Green Shorts,garment,shorts,woven,women,cotton,assumed_for_test,620462,classified,,,high,Women's check shorts with button and belt loops.
+1997,Shorts,Men,Puma Men's Grey Sports Shorts,garment,shorts,woven,men,,,,needs_review,material_unknown,,medium,"Grey sports shorts, appears woven."
+10351,Skirts,Women,United Colors of Benetton Women Check Skirt Grey Skirts,garment,skirt,woven,women,wool,assumed_for_test,620451,classified,,,medium,Check flared midi skirt. Wool chosen to test a wool code.
+10000,Skirts,Women,Palm Tree Girls Sp Jace Sko White Skirts,garment,skirt,woven,women,cotton,assumed_for_test,620452,classified,,,high,Girls' white skirt.
+10654,Skirts,Women,Doodle Girl Denim skirt with belt Blue Skirts,garment,skirt,woven,women,cotton,assumed_for_test,620452,classified,,,high,Denim mini skirt with belt.
+25931,Skirts,Women,Femella Women Red Skirt,garment,skirt,woven,women,,,,needs_review,material_unknown,,high,Red pencil skirt.
+11173,Sweaters,Men,Scullers Men Stripes Red Sweaters,garment,sweater,knitted,men,acrylic,assumed_for_test,611030,classified,,,high,Striped V-neck pullover.
+21147,Sweatshirts,Women,s.Oliver Women Grey Hooded Sweatshirt,garment,sweater,knitted,women,cotton,assumed_for_test,611020,classified,,,high,Hooded zip sweatshirt (velour). Zip sweatshirts are 61.10.
+25021,Sweatshirts,Men,Nike Men Poly Fleece Grey Sweatshirt,garment,sweater,knitted,men,polyester,assumed_for_test,611030,classified,,,high,Fleece hoodie; product name says 'Poly Fleece'.
+20221,Sweaters,Men,Wrangler Men Rib Charcoal Sweater,garment,sweater,knitted,men,,,,needs_review,material_unknown,,high,V-neck pullover.
+25700,Tops,Women,Mumbai Slang Women Printed Purple Top,garment,shirt_blouse,woven,women,,,,needs_review,material_unknown,,medium,"KAGL says Top, but it is a woven printed tunic blouse with button placket: 62.06, not a T-shirt. Good trap for the LLM."
+1993,Tshirts,Women,Puma Women Femme Fatale T-shirt,garment,t_shirt,knitted,women,cotton,assumed_for_test,610910,classified,,,high,Printed crew-neck T-shirt.
+19622,Tops,Women,United Colors of Benetton Women Solid Green Top,garment,t_shirt,knitted,women,,,,needs_review,material_unknown,,high,Long-sleeve V-neck jersey top (61.09 allows long sleeves).
+12834,Tshirts,Unisex,Ant Unisex Cute Chick Blue Tshirts,garment,t_shirt,knitted,unisex,cotton,assumed_for_test,610910,classified,,,medium,Kids' T-shirt marked unisex. Small size; could be babies' (61.11) if <= 86 cm.
+20915,Jeans,Men,Deni Yo Men Washed Blue Jeans,garment,trousers,woven,men,cotton,assumed_for_test,620342,classified,,,high,Denim jeans.
+18486,Jeans,Women,Puma Women Washed Blue Jeans,garment,trousers,woven,women,,,,needs_review,material_unknown,,high,Dark denim jeans.
+12828,Jeans,Men,Spykar Men Washed Blue Jeans,garment,trousers,woven,men,cotton,assumed_for_test,620342,classified,,,high,Denim jeans.
+11305,Jeans,Women,Wrangler Women Blue Custom Jeans,garment,trousers,woven,women,,,,needs_review,material_unknown,,high,Denim jeans.
+14384,Heels,Women,Catwalk Women Casual Blue Flats,non_garment,not_a_garment,,,,,,,,NOT_A_GARMENT,high,"Heels, not clothing."
+10237,Watches,Men,Esprit Men Croso Black Steel Watch,non_garment,not_a_garment,,,,,,,,NOT_A_GARMENT,high,"Watches, not clothing."
+20568,Handbags,Women,Baggit Women Brown Babe Opart Handbag,non_garment,not_a_garment,,,,,,,,NOT_A_GARMENT,high,"Handbags, not clothing."
+25575,Sports Shoes,Men,Fila Men Surveillance White Shoes,non_garment,not_a_garment,,,,,,,,NOT_A_GARMENT,high,"Sports Shoes, not clothing."
+23936,Casual Shoes,Men,Lotto Men Black Pesa Slip-On Casual Shoes,non_garment,not_a_garment,,,,,,,,NOT_A_GARMENT,high,"Casual Shoes, not clothing."
+BRK-PDF,,,,broken_input,,,,,,,,,INVALID_FILE_TYPE,high,PDF bytes named .jpg
+BRK-FOUR,,,,broken_input,,,,,,,,,INVALID_IMAGE_COUNT,high,4 images (max 3)
+,,,,broken_input,,,,cotton,,,,,MISSING_FIELD,high,no item_id
+BRK-CORRUPT,,,,broken_input,,,,,,,,,INVALID_IMAGE,high,"JPEG cut after 2,000 bytes"
+20915,,,,broken_input,,,,cotton,,,,,DUPLICATE_ITEM,high,same item_id as an earlier record

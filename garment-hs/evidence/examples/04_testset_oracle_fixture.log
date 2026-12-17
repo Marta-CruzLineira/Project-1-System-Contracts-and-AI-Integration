@@ -1,0 +1,44 @@
+09:03:03 INFO    garment_hs: run 2026-12-17T09-03-03Z_3f1cf9: model=fixture prompt=fixture table=a26bbd180033
+09:03:04 INFO    garment_hs.pipeline: loaded items.json: 37 valid, 5 rejected at input
+09:03:04 ERROR   garment_hs.pipeline: item BRK-PDF rejected at input: INVALID_FILE_TYPE - images/broken/spec_sheet.jpg: content is not an image, extension says jpeg
+09:03:04 ERROR   garment_hs.pipeline: item BRK-FOUR rejected at input: INVALID_IMAGE_COUNT - image_paths: List should have at most 3 items after validation, not 4
+09:03:04 ERROR   garment_hs.pipeline: item None rejected at input: MISSING_FIELD - item_id is required
+09:03:04 ERROR   garment_hs.pipeline: item BRK-CORRUPT rejected at input: INVALID_IMAGE - images/broken/truncated.jpg: cannot decode (image file is truncated (4 bytes not processed))
+09:03:04 ERROR   garment_hs.pipeline: item 20915 rejected at input: DUPLICATE_ITEM - 20915 repeated in file
+09:03:04 INFO    garment_hs.pipeline: item 16567 sent: hs_code=620443 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 27225 sent: hs_code=620442 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 12830 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 25971 sent: hs_code=620444 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 15321 sent: hs_code=620140 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 19246 sent: hs_code=620140 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 13092 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 17899 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 18889 sent: hs_code=620630 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 14715 sent: hs_code=620520 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 22467 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 17564 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 1619 sent: hs_code=620343 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 15334 sent: hs_code=620343 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 1981 sent: hs_code=620462 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 1997 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 10351 sent: hs_code=620451 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 10000 sent: hs_code=620452 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 10654 sent: hs_code=620452 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 25931 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 11173 sent: hs_code=611030 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 21147 sent: hs_code=611020 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 25021 sent: hs_code=611030 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 20221 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 25700 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 1993 sent: hs_code=610910 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 19622 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 12834 sent: hs_code=610910 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 20915 sent: hs_code=620342 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 18486 sent: hs_code=None status=needs_review attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 12828 sent: hs_code=620342 status=classified attempts=1
+09:03:04 INFO    garment_hs.pipeline: item 11305 sent: hs_code=None status=needs_review attempts=1
+09:03:04 ERROR   garment_hs.pipeline: item 14384 rejected at llm: NOT_A_GARMENT - LLM says the photos show no garment
+09:03:04 ERROR   garment_hs.pipeline: item 10237 rejected at llm: NOT_A_GARMENT - LLM says the photos show no garment
+09:03:04 ERROR   garment_hs.pipeline: item 20568 rejected at llm: NOT_A_GARMENT - LLM says the photos show no garment
+09:03:04 ERROR   garment_hs.pipeline: item 25575 rejected at llm: NOT_A_GARMENT - LLM says the photos show no garment
+09:03:04 ERROR   garment_hs.pipeline: item 23936 rejected at llm: NOT_A_GARMENT - LLM says the photos show no garment

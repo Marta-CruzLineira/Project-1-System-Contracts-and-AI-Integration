@@ -1,0 +1,16 @@
+09:03:03 INFO    garment_hs: run 2026-12-17T09-03-03Z_d5ee69: model=fixture prompt=fixture table=a26bbd180033
+09:03:03 INFO    garment_hs.pipeline: loaded items.json: 2 valid, 10 rejected at input
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-TEE rejected at input: DUPLICATE_ITEM - DEMO-TEE sent in an earlier run
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-JEANS rejected at input: DUPLICATE_ITEM - DEMO-JEANS sent in an earlier run
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-DRESS rejected at input: DUPLICATE_ITEM - DEMO-DRESS sent in an earlier run
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-NO-MATERIAL rejected at input: DUPLICATE_ITEM - DEMO-NO-MATERIAL sent in an earlier run
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-UNCERTAIN rejected at input: DUPLICATE_ITEM - DEMO-UNCERTAIN sent in an earlier run
+09:03:03 ERROR   garment_hs.pipeline: item None rejected at input: MISSING_FIELD - item_id is required
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-FOUR rejected at input: INVALID_IMAGE_COUNT - image_paths: List should have at most 3 items after validation, not 4
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-PDF rejected at input: INVALID_FILE_TYPE - images/spec.pdf: extension '.pdf'
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-FAKE rejected at input: INVALID_FILE_TYPE - images/fake.jpg: content is not an image, extension says jpeg
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-TEE rejected at input: DUPLICATE_ITEM - DEMO-TEE sent in an earlier run
+09:03:03 WARNING garment_hs.pipeline: item DEMO-BAD-JSON: LLM_INVALID_JSON (not valid JSON: Expecting value: line 1 column 1 (char 0)), trying one repair call
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-BAD-JSON rejected at llm: LLM_INVALID_JSON - not valid JSON: Expecting value: line 1 column 1 (char 0)
+09:03:03 WARNING garment_hs.pipeline: item DEMO-MISSING-FIELD: LLM_MISSING_FIELD (missing: gender), trying one repair call
+09:03:03 ERROR   garment_hs.pipeline: item DEMO-MISSING-FIELD rejected at llm: LLM_MISSING_FIELD - missing: gender

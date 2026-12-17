@@ -1,0 +1,261 @@
+{
+ "16567": {
+  "garment_type": "dress",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Dresses (garment)",
+  "confidence": "high"
+ },
+ "27225": {
+  "garment_type": "dress",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Dresses (garment)",
+  "confidence": "high"
+ },
+ "12830": {
+  "garment_type": "dress",
+  "construction": "knitted",
+  "gender": "women",
+  "short_description": "Oracle label: Dresses (garment)",
+  "confidence": "high"
+ },
+ "25971": {
+  "garment_type": "dress",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Dresses (garment)",
+  "confidence": "high"
+ },
+ "15321": {
+  "garment_type": "coat",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Jackets (garment)",
+  "confidence": "high"
+ },
+ "19246": {
+  "garment_type": "coat",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Jackets (garment)",
+  "confidence": "high"
+ },
+ "13092": {
+  "garment_type": "coat",
+  "construction": "knitted",
+  "gender": "men",
+  "short_description": "Oracle label: Jackets (garment)",
+  "confidence": "high"
+ },
+ "17899": {
+  "garment_type": "coat",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Jackets (garment)",
+  "confidence": "high"
+ },
+ "18889": {
+  "garment_type": "shirt_blouse",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Shirts (garment)",
+  "confidence": "high"
+ },
+ "14715": {
+  "garment_type": "shirt_blouse",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shirts (garment)",
+  "confidence": "high"
+ },
+ "22467": {
+  "garment_type": "shirt_blouse",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shirts (garment)",
+  "confidence": "high"
+ },
+ "17564": {
+  "garment_type": "shirt_blouse",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shirts (garment)",
+  "confidence": "high"
+ },
+ "1619": {
+  "garment_type": "shorts",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shorts (garment)",
+  "confidence": "high"
+ },
+ "15334": {
+  "garment_type": "shorts",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shorts (garment)",
+  "confidence": "high"
+ },
+ "1981": {
+  "garment_type": "shorts",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Shorts (garment)",
+  "confidence": "high"
+ },
+ "1997": {
+  "garment_type": "shorts",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Shorts (garment)",
+  "confidence": "high"
+ },
+ "10351": {
+  "garment_type": "skirt",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Skirts (garment)",
+  "confidence": "high"
+ },
+ "10000": {
+  "garment_type": "skirt",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Skirts (garment)",
+  "confidence": "high"
+ },
+ "10654": {
+  "garment_type": "skirt",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Skirts (garment)",
+  "confidence": "high"
+ },
+ "25931": {
+  "garment_type": "skirt",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Skirts (garment)",
+  "confidence": "high"
+ },
+ "11173": {
+  "garment_type": "sweater",
+  "construction": "knitted",
+  "gender": "men",
+  "short_description": "Oracle label: Sweaters (garment)",
+  "confidence": "high"
+ },
+ "21147": {
+  "garment_type": "sweater",
+  "construction": "knitted",
+  "gender": "women",
+  "short_description": "Oracle label: Sweatshirts (garment)",
+  "confidence": "high"
+ },
+ "25021": {
+  "garment_type": "sweater",
+  "construction": "knitted",
+  "gender": "men",
+  "short_description": "Oracle label: Sweatshirts (garment)",
+  "confidence": "high"
+ },
+ "20221": {
+  "garment_type": "sweater",
+  "construction": "knitted",
+  "gender": "men",
+  "short_description": "Oracle label: Sweaters (garment)",
+  "confidence": "high"
+ },
+ "25700": {
+  "garment_type": "shirt_blouse",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Tops (garment)",
+  "confidence": "high"
+ },
+ "1993": {
+  "garment_type": "t_shirt",
+  "construction": "knitted",
+  "gender": "women",
+  "short_description": "Oracle label: Tshirts (garment)",
+  "confidence": "high"
+ },
+ "19622": {
+  "garment_type": "t_shirt",
+  "construction": "knitted",
+  "gender": "women",
+  "short_description": "Oracle label: Tops (garment)",
+  "confidence": "high"
+ },
+ "12834": {
+  "garment_type": "t_shirt",
+  "construction": "knitted",
+  "gender": "unisex",
+  "short_description": "Oracle label: Tshirts (garment)",
+  "confidence": "high"
+ },
+ "20915": {
+  "garment_type": "trousers",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Jeans (garment)",
+  "confidence": "high"
+ },
+ "18486": {
+  "garment_type": "trousers",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Jeans (garment)",
+  "confidence": "high"
+ },
+ "12828": {
+  "garment_type": "trousers",
+  "construction": "woven",
+  "gender": "men",
+  "short_description": "Oracle label: Jeans (garment)",
+  "confidence": "high"
+ },
+ "11305": {
+  "garment_type": "trousers",
+  "construction": "woven",
+  "gender": "women",
+  "short_description": "Oracle label: Jeans (garment)",
+  "confidence": "high"
+ },
+ "14384": {
+  "garment_type": "not_a_garment",
+  "construction": "uncertain",
+  "gender": "unknown",
+  "short_description": "Oracle label: Heels",
+  "confidence": "high"
+ },
+ "10237": {
+  "garment_type": "not_a_garment",
+  "construction": "uncertain",
+  "gender": "unknown",
+  "short_description": "Oracle label: Watches",
+  "confidence": "high"
+ },
+ "20568": {
+  "garment_type": "not_a_garment",
+  "construction": "uncertain",
+  "gender": "unknown",
+  "short_description": "Oracle label: Handbags",
+  "confidence": "high"
+ },
+ "25575": {
+  "garment_type": "not_a_garment",
+  "construction": "uncertain",
+  "gender": "unknown",
+  "short_description": "Oracle label: Sports Shoes",
+  "confidence": "high"
+ },
+ "23936": {
+  "garment_type": "not_a_garment",
+  "construction": "uncertain",
+  "gender": "unknown",
+  "short_description": "Oracle label: Casual Shoes",
+  "confidence": "high"
+ }
+}
