@@ -56,7 +56,8 @@ Full detail, examples and error codes: `docs/contracts.md`. Schemas: `contracts/
 | `mock_customs/` | Mock destination API (FastAPI) |
 | `scripts/export_hf_dataset.py` | Builds `samples/` from Hugging Face `Marqo/KAGL` |
 | `tests/` | pytest suite |
-| `evidence/` | Run outputs (gitignored) |
+| `evidence/` | Run outputs (gitignored), except `evidence/examples/` (recorded runs) |
+| `scripts/evaluate.py` | Evidence + `samples/labels.csv` → S1–S13 table |
 
 ## Run and test
 
@@ -69,7 +70,8 @@ CUSTOMS_API_KEY=dev-key MOCK_FAULTS=1 uvicorn mock_customs.main:app --port 8001 
 python scripts/make_demo_samples.py                    # offline demo source (samples/demo/)
 python -m garment_hs.cli validate samples/demo/items.json                                    # Day 2: C1 only
 python -m garment_hs.cli send-fixture tests/fixtures/attributes.json samples/demo/items.json # Day 2: no LLM
-python -m garment_hs.cli run samples/items.json        # Day 3: full pipeline
+python -m garment_hs.cli run samples/items.json        # Day 3: full pipeline (needs LLM key)
+python scripts/evaluate.py evidence/<run_id>.jsonl     # Day 4: success criteria from evidence
 
 pytest -q
 ruff check . && ruff format --check .
@@ -101,6 +103,38 @@ Headline targets on the 42-item test set: construction correct ≥ 90 % (S1), co
 - A change to `data/hs_lookup.csv` needs a source (WCO HS 2022 reference) in the commit message and keeps keys unique.
 - Do not edit `samples/labels.csv` to make an evaluation pass.
 - Do not add dependencies without adding them to `pyproject.toml`.
+
+## Clarifications added after implementation (Day 3–4)
+
+Implementing the LLM step and the reliability tests showed that some instructions above were
+open to more than one reading. These are the decisions; follow them.
+
+1. **Repair call interface.** A provider is a callable `item -> raw text`. If it has
+   `repair(item, previous_raw, error) -> str | None`, `pipeline.get_attributes` calls it once
+   for `LLM_INVALID_JSON`, `LLM_MISSING_FIELD` or `LLM_INVALID_VALUE`. `None` = no repair,
+   reject with the first error. Fixtures express a repair answer with the key `"<item_id>#repair"`.
+   The repair message carries the error code and detail only, never item data.
+2. **What counts as an LLM call.** `llm_calls` in evidence counts calls that returned an answer
+   (first + repair). SDK-level retries of a failed HTTP request (max 3, backoff, done by the
+   `anthropic` SDK) are not extra calls. After them the item is `LLM_UNAVAILABLE`.
+   A model refusal (`stop_reason = refusal`) is also `LLM_UNAVAILABLE`, never a guess.
+3. **Where images are re-encoded.** In `llm.prepare_image`, right before the call (JPEG,
+   max side 1568 px, no EXIF). `input_sha256` is still computed from the original bytes.
+4. **Model.** `LLM_MODEL` (default `claude-opus-5-5`). The model name in `docs/contracts.md`
+   examples is only an example; the evidence records `model` (requested) and
+   `llm_served_model` (answered). Do not hard-code a model elsewhere.
+5. **Logging.** Use `logging.getLogger(__name__)` under `garment_hs`. The CLI logs to stderr and
+   to `evidence/<run_id>.log`. Log item_id, stage, error code and detail. Never log keys,
+   headers, image bytes or base64. `httpx` stays at WARNING (it logs full URLs).
+6. **User-facing errors.** Every `ErrorCode` has a one-line hint in `errors.HINTS`; adding a
+   code means adding its hint. The CLI never shows a traceback for a `PipelineError`.
+7. **Evidence in git.** `evidence/` stays gitignored. Runs worth keeping are copied to
+   `evidence/examples/` with a numbered name and a row in `evidence/examples/README.md`.
+   Never commit `ledger.sqlite` or `.env`.
+8. **Oracle fixture is not an LLM measurement.** `tests/fixtures/oracle_attributes.json` is the
+   labels as LLM answers. Use it to test everything after the LLM; never report S1–S3 from it.
+9. **Fresh demo runs.** The ledger survives a restart of the mock API. For a clean demo, use a
+   new `EVIDENCE_DIR` or delete `evidence/ledger.sqlite`; otherwise items show as `DUPLICATE_ITEM`.
 
 ## Out of scope
 

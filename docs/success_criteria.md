@@ -47,7 +47,7 @@ The dataset revision (commit hash) and selection seed are written to `samples/SO
 | S13 | Traceability | Items with no evidence line, or a failed item without `error_code` and `error_detail` | 0 |
 | S14 | Tests | `pytest` passes; every validation rule has a passing and a failing test; coverage of `src/` and `mock_customs/` | pass, ≥ 85 % |
 
-Status today (end of Day 2, without the LLM): S7–S11, S13 and S14 already pass in automated tests and in a live run with canned LLM answers. S1–S6 and S12 are measured on Day 4 with the real model.
+Status (Day 4, 2026-12-17): S7–S11, S13 and S14 pass in automated tests (pytest, coverage 95 %) and in recorded runs (`evidence/examples/`). The deterministic part was measured on the 42-item set with an oracle fixture (`docs/results.md`: S4 100 %, S7 0, S8 10/10, S13 0). S1–S6 and S12 need the real-model run: `python -m garment_hs.cli run samples/items.json`, then `python scripts/evaluate.py evidence/<run_id>.jsonl --out docs/results_llm.md`.
 
 Thresholds are starting values. After the first measurement they can be changed **once**, with the reason written down in this file. The confidence labels (`high`/`medium`/`low`) are the model's own and not calibrated. S5 shows whether `low` is a useful review signal.
 

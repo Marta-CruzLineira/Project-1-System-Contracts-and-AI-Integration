@@ -40,14 +40,19 @@ garment-hs/
 │   └── main.py                   # FastAPI: POST /classifications -> 201 / 409 / 422
 ├── scripts/
 │   ├── export_hf_dataset.py      # Marqo/KAGL -> samples/items.json + images
-│   └── make_demo_samples.py      # offline demo export with every failure case
+│   ├── make_demo_samples.py      # offline demo export with every failure case
+│   ├── make_oracle_fixture.py    # labels.csv -> tests/fixtures/oracle_attributes.json
+│   ├── evaluate.py               # evidence + labels -> success criteria S1-S13 (Day 4)
+│   └── verify_hs_table.py        # checks hs_lookup.csv against the WCO HS 2022 text
 ├── samples/
 │   ├── items.json                # source-system export (C1 records)
 │   ├── material_overrides.csv    # hand-declared main fibre per item_id
 │   └── labels.csv                # ground truth for evaluation (Day 4)
 ├── tests/                        # pytest; no test calls a real LLM or the network
-│   └── fixtures/attributes.json  # canned LLM answers for Day 2 runs
-└── evidence/                     # run outputs (gitignored)
+│   ├── fixtures/attributes.json  # canned LLM answers for Day 2 runs
+│   └── fixtures/oracle_attributes.json  # answers = human labels ("perfect LLM")
+└── evidence/                     # run outputs (gitignored), except:
+    └── examples/                 # recorded runs, committed as Day 4 evidence
 ```
 
 ## Test-set source: Hugging Face `Marqo/KAGL`

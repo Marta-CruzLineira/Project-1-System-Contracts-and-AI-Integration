@@ -286,6 +286,8 @@ Every item processed in a run produces **one evidence line** in `evidence/<run_i
 | `input_sha256` | sha256 of the record JSON + sha256 of each image's bytes |
 | `llm_raw` | Raw LLM text (truncated to 2,000 chars); never image bytes |
 | `llm_calls` | 0, 1 or 2 |
+| `llm_latency_ms` | Time from the first LLM call to a validated C2 object (sent items) |
+| `llm_served_model`, `llm_stop_reason`, `llm_tokens` | Real LLM only: model that answered (can differ from `model` if the server-side refusal fallback was used), stop reason, input/output tokens |
 | `attributes` | The validated C2 object |
 | `lookup_key`, `hs_code`, `status`, `review_reasons` | Result of the deterministic step |
 | `request_body` | The C3 body that was sent |

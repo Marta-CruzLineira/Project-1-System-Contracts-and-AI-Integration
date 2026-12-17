@@ -12,6 +12,7 @@ class Settings:
     customs_url: str
     customs_api_key: str
     llm_model: str
+    llm_api_key: str
     evidence_dir: Path
     lookup_path: Path
 
@@ -37,7 +38,8 @@ def load_settings(env_file: Path | None = ROOT / ".env") -> Settings:
     return Settings(
         customs_url=os.environ.get("CUSTOMS_URL", "http://127.0.0.1:8001"),
         customs_api_key=os.environ.get("CUSTOMS_API_KEY", ""),
-        llm_model=os.environ.get("LLM_MODEL", "none"),
+        llm_model=os.environ.get("LLM_MODEL", "claude-opus-5-5"),
+        llm_api_key=os.environ.get("LLM_API_KEY", ""),
         evidence_dir=Path(os.environ.get("EVIDENCE_DIR", ROOT / "evidence")),
         lookup_path=Path(os.environ.get("HS_LOOKUP_PATH", ROOT / "data" / "hs_lookup.csv")),
     )

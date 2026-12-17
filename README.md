@@ -10,7 +10,8 @@ Bootcamp project: **System Contracts and AI Integration**. Read `docs/contracts.
 |---|---|---|
 | 1 | Contracts, agents.md, success criteria, scope, flow + trust boundaries | done |
 | 2 | Source loading + input validation, mock API, retrying client, lookup, evidence, tests without LLM | done |
-| 3 | Prompt, `llm.py` (the one LLM call), end-to-end run | next |
+| 3 | Prompt `attr-v1`, `llm.py` (the one LLM call, images re-encoded without EXIF, 1 repair call), `cli run` | done (real-model run: see below) |
+| 4 | Tests for every failure, logs + user-facing error hints, recorded evidence (`evidence/examples/`), `scripts/evaluate.py`, agents.md update | done |
 
 ## Quick start (no LLM needed)
 
@@ -32,7 +33,18 @@ python -m garment_hs.cli send-fixture tests/fixtures/attributes.json samples/dem
 python -m garment_hs.cli send-fixture tests/fixtures/attributes.json samples/demo/items.json  # again: all duplicates
 ```
 
-Evidence lands in `evidence/<run_id>.jsonl` (one line per item) and `evidence/<run_id>.summary.json`.
+Evidence lands in `evidence/<run_id>.jsonl` (one line per item), `evidence/<run_id>.summary.json` and `evidence/<run_id>.log`. Recorded example runs (success, retries, duplicates, destination down): `evidence/examples/README.md`. Results: `docs/results.md`.
+
+## Full pipeline with the vision LLM (Day 3)
+
+```bash
+# .env: CUSTOMS_API_KEY=dev-key, LLM_API_KEY=<Anthropic API key>, LLM_MODEL=claude-opus-5-5
+# (or leave LLM_API_KEY empty and run `ant auth login`, or set ANTHROPIC_API_KEY)
+python -m garment_hs.cli run samples/items.json        # add -v for debug logs
+python scripts/evaluate.py evidence/<run_id>.jsonl --out docs/results_llm.md
+```
+
+The model gets only the re-encoded photos and the fixed prompt `attr-v1` (`src/garment_hs/llm.py`). Invalid output gets one repair call, then the item is rejected with an error code. On `claude-opus-5-5` the call uses Anthropic's server-side refusal fallback (`fallbacks: "default"`, beta), so a declined request is retried on another model; `llm_served_model` in the evidence shows which model answered.
 
 ## Real test set
 

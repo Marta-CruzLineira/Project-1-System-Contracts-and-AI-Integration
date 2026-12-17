@@ -7,5 +7,6 @@ __pycache__/
 .coverage
 evidence/*
 !evidence/.gitkeep
+!evidence/examples/
 samples/images/*
 !samples/images/.gitkeep

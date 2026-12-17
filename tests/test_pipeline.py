@@ -141,3 +141,41 @@ def test_destination_down_is_recorded(src, tmp_path, client, table, evidence, le
     assert (line["outcome"], line["error_code"]) == ("rejected", "DESTINATION_UNAVAILABLE")
     assert line["destination"]["attempts"] == 4
     assert ledger.ids() == set()  # not sent, so it can be retried in a later run
+
+
+def test_repair_call_recovers_and_is_counted(src, tmp_path, client, table, evidence, ledger):
+    """Malformed LLM output -> one repair call -> valid -> sent. Evidence shows 2 calls."""
+    items, provider = setup(
+        src,
+        tmp_path,
+        [{"item_id": "T1", "image_paths": [src.img("a.jpg")], "declared_material": "cotton"}],
+        {"T1": "```json\n{oops", "T1#repair": TEE},
+    )
+    ev = evidence()
+    run(items, provider, client, table, ev, ledger, prompt_version="f", model="f")
+    (line,) = lines(ev)
+    assert (line["outcome"], line["llm_calls"]) == ("sent", 2)
+
+
+def test_failed_repair_is_rejected_with_calls(src, tmp_path, client, table, evidence, ledger):
+    items, provider = setup(
+        src,
+        tmp_path,
+        [{"item_id": "T1", "image_paths": [src.img("a.jpg")]}],
+        {"T1": "not json", "T1#repair": {**TEE, "material": "cotton"}},
+    )
+    ev = evidence()
+    run(items, provider, client, table, ev, ledger, prompt_version="f", model="f")
+    (line,) = lines(ev)
+    assert (line["error_code"], line["llm_calls"]) == ("LLM_INVALID_VALUE", 2)
+    assert line["error_detail"].startswith("after repair:")
+    assert ledger.ids() == set()
+
+
+def test_rejected_at_input_never_calls_llm(src, tmp_path, client, table, evidence, ledger):
+    calls = []
+    items = src.write([{"item_id": "X", "image_paths": [src.img("a.jpg")], "colour": "red"}])
+    ev = evidence()
+    run(items, calls.append, client, table, ev, ledger, prompt_version="f", model="f")
+    (line,) = lines(ev)
+    assert (line["error_code"], line["llm_calls"], calls) == ("UNKNOWN_FIELD", 0, [])

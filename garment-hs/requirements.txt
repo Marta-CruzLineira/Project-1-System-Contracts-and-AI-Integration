@@ -1,8 +1,0 @@
-# Runtime dependencies (same as pyproject.toml). Preferred: pip install -e ".[dev]"
-pydantic>=2.7
-httpx>=0.27
-pillow>=10.0
-fastapi>=0.110
-uvicorn>=0.29
-jsonschema>=4.21
-anthropic>=2.22

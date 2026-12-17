@@ -34,3 +34,30 @@ class PipelineError(Exception):
         self.code = code
         self.detail = detail
         self.stage = stage
+
+
+# Short user-facing explanation for each code: what went wrong and what to do.
+HINTS: dict[ErrorCode, str] = {
+    ErrorCode.MISSING_FIELD: "A required field is missing in the source record. Fix the export.",
+    ErrorCode.UNKNOWN_FIELD: "The source record has a field the contract does not allow.",
+    ErrorCode.INVALID_TYPE: "A field has the wrong type (e.g. a number instead of text).",
+    ErrorCode.INVALID_VALUE: "A field value is not allowed (bad item_id, material or path).",
+    ErrorCode.INVALID_IMAGE_COUNT: "Each item needs 1 to 3 different photos.",
+    ErrorCode.INVALID_FILE_TYPE: "A file is not a real JPEG/PNG/WebP, or its content does not "
+    "match its extension.",
+    ErrorCode.IMAGE_NOT_FOUND: "A photo listed in the record does not exist.",
+    ErrorCode.INVALID_IMAGE: "A photo is corrupt, larger than 5 MB or smaller than 64 px.",
+    ErrorCode.DUPLICATE_ITEM: "This item_id was already processed. No second record was made.",
+    ErrorCode.LLM_INVALID_JSON: "The model did not answer with JSON, even after one repair.",
+    ErrorCode.LLM_MISSING_FIELD: "The model left out a required field, even after one repair.",
+    ErrorCode.LLM_INVALID_VALUE: "The model used a value or field that is not allowed "
+    "(e.g. it tried to give an HS code or a material).",
+    ErrorCode.LLM_UNAVAILABLE: "The model could not be reached or declined. Run the item again "
+    "later.",
+    ErrorCode.NOT_A_GARMENT: "The photos do not show a garment in scope (shoes, bags...).",
+    ErrorCode.HS_CODE_INVALID: "The lookup table produced an invalid code. Fix the table.",
+    ErrorCode.DESTINATION_REJECTED: "The customs API rejected the request body.",
+    ErrorCode.DESTINATION_AUTH: "The customs API refused the API key. Check CUSTOMS_API_KEY.",
+    ErrorCode.DESTINATION_UNAVAILABLE: "The customs API was down after 3 retries. The item was "
+    "not sent and can be run again.",
+}
