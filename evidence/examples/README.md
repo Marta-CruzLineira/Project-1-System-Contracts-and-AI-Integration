@@ -18,7 +18,7 @@ No file contains API keys, `Authorization` headers or image data.
 | 05 | `05_destination_down.*` | `POST /_faults {"fail_next":20,"status":503}` then `cli send-fixture <fixture with DOWN-1> samples/demo/items_down.json` | **Failed run**: destination down | `DESTINATION_UNAVAILABLE` after 4 attempts (1 + 3 retries); item not in the ledger, so it can be sent later |
 | 06 | `06_mock_health_after_runs.json` | `GET /health` | Records in the destination after runs 02–04 | 37 = 5 demo + 32 test set. Re-running did not create duplicates (S9) |
 
-## Still to record (needs an Anthropic API key, not available where this was prepared)
+## Still to record (needs an OpenAI API key, not available where this was prepared)
 
 ```bash
 # terminal 1: mock API (fresh, so the ledger and the mock agree)
