@@ -4,6 +4,7 @@ It is a separate system: it does not import the integration code. It validates b
 against contracts/classification.schema.json, the shared contract.
 
 POST /classifications -> 201 Created | 409 Duplicate item_id | 422 | 401
+    Duplicate key: item_id (optional Idempotency-Key header must equal it)
 GET  /classifications/{item_id}
 Fault injection (tests and demos only, enabled with MOCK_FAULTS=1):
 POST /_faults {"fail_next": 2, "status": 503}
@@ -48,7 +49,11 @@ def create_app(api_key: str | None = None, faults_enabled: bool | None = None) -
         return {"status": "ok", "classifications": len(store)}
 
     @app.post("/classifications")
-    async def create(request: Request, authorization: str | None = Header(default=None)):
+    async def create(
+        request: Request,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+    ):
         check_auth(authorization)
         with lock:
             if faults["fail_next"] > 0:
@@ -63,6 +68,8 @@ def create_app(api_key: str | None = None, faults_enabled: bool | None = None) -
         ]
         if errors:
             return JSONResponse({"detail": errors[:10]}, status_code=422)
+        if idempotency_key is not None and idempotency_key != body["item_id"]:
+            return JSONResponse({"detail": "Idempotency-Key must equal item_id"}, status_code=422)
         with lock:
             existing = store.get(body["item_id"])
             if existing:

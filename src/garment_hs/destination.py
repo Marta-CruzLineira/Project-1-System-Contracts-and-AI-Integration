@@ -57,7 +57,13 @@ class CustomsClient:
         while True:
             attempt += 1
             try:
-                resp = self._client.post("/classifications", json=payload)
+                # item_id is the duplicate (idempotency) key: same item -> same key on every
+                # attempt and every run, so a retry can never create a second record.
+                resp = self._client.post(
+                    "/classifications",
+                    json=payload,
+                    headers={"Idempotency-Key": body.item_id},
+                )
             except (httpx.TimeoutException, httpx.TransportError) as exc:
                 status, last_detail = None, f"{type(exc).__name__}"
             else:

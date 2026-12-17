@@ -11,13 +11,17 @@ ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     customs_url: str
     customs_api_key: str
+    llm_provider: str
     llm_model: str
     llm_api_key: str
     evidence_dir: Path
     lookup_path: Path
 
     def __repr__(self) -> str:  # never print the key
-        return f"Settings(customs_url={self.customs_url!r}, llm_model={self.llm_model!r})"
+        return (
+            f"Settings(customs_url={self.customs_url!r}, llm_provider={self.llm_provider!r}, "
+            f"llm_model={self.llm_model!r})"
+        )
 
 
 def load_dotenv(path: Path) -> None:
@@ -38,7 +42,8 @@ def load_settings(env_file: Path | None = ROOT / ".env") -> Settings:
     return Settings(
         customs_url=os.environ.get("CUSTOMS_URL", "http://127.0.0.1:8001"),
         customs_api_key=os.environ.get("CUSTOMS_API_KEY", ""),
-        llm_model=os.environ.get("LLM_MODEL", "claude-opus-5-5"),
+        llm_provider=os.environ.get("LLM_PROVIDER", "openai"),
+        llm_model=os.environ.get("LLM_MODEL", ""),  # empty -> provider default (llm.py)
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         evidence_dir=Path(os.environ.get("EVIDENCE_DIR", ROOT / "evidence")),
         lookup_path=Path(os.environ.get("HS_LOOKUP_PATH", ROOT / "data" / "hs_lookup.csv")),

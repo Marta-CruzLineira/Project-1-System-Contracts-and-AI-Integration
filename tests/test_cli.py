@@ -33,3 +33,15 @@ def test_validate_prints_summary_and_hints(src, tmp_path, monkeypatch, capsys):
     summary = json.loads(out.out)
     assert summary["outcomes"] == {"valid": 1, "rejected": 1}
     assert "MISSING_FIELD x1: A required field is missing" in out.err
+
+
+def test_run_without_llm_key_gives_clear_error(src, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("EVIDENCE_DIR", str(tmp_path / "ev"))
+    monkeypatch.setenv("CUSTOMS_API_KEY", "x")
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("LLM_API_KEY", "")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    items = src.write([{"item_id": "A", "image_paths": [src.img("a.jpg")]}])
+    assert cli.main(["run", str(items)]) == 1
+    err = capsys.readouterr().err
+    assert "LLM_API_KEY" in err and "Traceback" not in err

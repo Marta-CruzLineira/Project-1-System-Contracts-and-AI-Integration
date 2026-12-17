@@ -2,11 +2,17 @@
 .venv/
 __pycache__/
 *.egg-info/
+garment_hs.egg-info/
 .pytest_cache/
 .ruff_cache/
 .coverage
 evidence/*
 !evidence/.gitkeep
 !evidence/examples/
+# Hugging Face images and caches: never commit (re-create with scripts/export_hf_dataset.py)
 samples/images/*
 !samples/images/.gitkeep
+.cache/
+hf_cache/
+*.parquet
+*.arrow

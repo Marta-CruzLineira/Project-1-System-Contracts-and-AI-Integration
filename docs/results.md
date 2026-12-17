@@ -24,6 +24,6 @@ Evidence: `evidence/examples/04_testset_oracle_fixture.jsonl`
 
 ## Real LLM run
 
-Pending: run `python -m garment_hs.cli run samples/items.json` with an Anthropic API key, then
+Pending: run `python -m garment_hs.cli run samples/items.json` with an OpenAI API key (`LLM_PROVIDER=openai`), then
 `python scripts/evaluate.py evidence/<run_id>.jsonl --out docs/results_llm.md`.
 S1–S6 and S12 are only meaningful from that run.

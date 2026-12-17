@@ -92,3 +92,10 @@ def test_against_mock_api_with_injected_503s(api, client, sleeps):
     api.post("/_faults", json={"fail_next": 2, "status": 503})
     r = client.send(request())
     assert (r.outcome, r.attempts) == ("sent", 3)
+
+
+def test_client_sends_item_id_as_idempotency_key(sleeps):
+    client, calls = scripted([503, 201], sleeps)
+    assert client.send(request()).outcome == "sent"
+    keys = [c.headers.get("Idempotency-Key") for c in calls]
+    assert keys == [request().item_id] * 2  # same key on the retry

@@ -87,3 +87,11 @@ def test_fault_injection(api):
     api.post("/_faults", json={"fail_next": 1, "status": 503})
     assert api.post("/classifications", json=body(), headers=AUTH).status_code == 503
     assert api.post("/classifications", json=body(), headers=AUTH).status_code == 201
+
+
+def test_idempotency_key_must_match_item_id(api):
+    b = body()
+    bad = api.post("/classifications", json=b, headers={**AUTH, "Idempotency-Key": "OTHER"})
+    assert bad.status_code == 422
+    ok = api.post("/classifications", json=b, headers={**AUTH, "Idempotency-Key": b["item_id"]})
+    assert ok.status_code == 201

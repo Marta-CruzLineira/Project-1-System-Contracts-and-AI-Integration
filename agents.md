@@ -93,7 +93,7 @@ Headline targets on the 42-item test set: construction correct ≥ 90 % (S1), co
 
 ## Secrets
 
-- Config only from environment variables: `CUSTOMS_URL`, `CUSTOMS_API_KEY`, `LLM_API_KEY`, `LLM_MODEL`.
+- Config only from environment variables: `CUSTOMS_URL`, `CUSTOMS_API_KEY`, `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`.
 - `.env` is gitignored; `.env.example` holds names only.
 - Never log or write to evidence: API keys, `Authorization` headers, image bytes or base64.
 
@@ -116,11 +116,15 @@ open to more than one reading. These are the decisions; follow them.
    The repair message carries the error code and detail only, never item data.
 2. **What counts as an LLM call.** `llm_calls` in evidence counts calls that returned an answer
    (first + repair). SDK-level retries of a failed HTTP request (max 3, backoff, done by the
-   `anthropic` SDK) are not extra calls. After them the item is `LLM_UNAVAILABLE`.
-   A model refusal (`stop_reason = refusal`) is also `LLM_UNAVAILABLE`, never a guess.
-3. **Where images are re-encoded.** In `llm.prepare_image`, right before the call (JPEG,
+   `openai` / `anthropic` SDK) are not extra calls. After them the item is `LLM_UNAVAILABLE`.
+   HTTP 401/403/404 raise `LLMConfigError` (`fatal`): the run stops calling the LLM and the
+   remaining items get `LLM_UNAVAILABLE` "skipped, run stopped" lines.
+   A model refusal (Anthropic `stop_reason = refusal`, OpenAI `refusal` or `content_filter`) is also `LLM_UNAVAILABLE`, never a guess.
+3. **Where images are re-encoded.** In `llm.reencode`, right before the call (JPEG,
    max side 1568 px, no EXIF). `input_sha256` is still computed from the original bytes.
-4. **Model.** `LLM_MODEL` (default `claude-opus-5-5`). The model name in `docs/contracts.md`
+4. **Provider and model.** `LLM_PROVIDER` = `openai` (default) or `anthropic`; `LLM_MODEL`
+   (empty = `gpt-4o` / `claude-opus-5-5`). Both providers live in `llm.py` and share the prompt,
+   `reencode()` and `repair()`; a new provider is a new subclass there. The model name in `docs/contracts.md`
    examples is only an example; the evidence records `model` (requested) and
    `llm_served_model` (answered). Do not hard-code a model elsewhere.
 5. **Logging.** Use `logging.getLogger(__name__)` under `garment_hs`. The CLI logs to stderr and

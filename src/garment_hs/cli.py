@@ -52,6 +52,8 @@ def print_report(summary: dict, evidence_path: Path) -> None:
     for code, n in sorted(summary.get("error_codes", {}).items()):
         hint = HINTS.get(ErrorCode(code), "") if code in ErrorCode.__members__ else ""
         print(f"  {code} x{n}: {hint}", file=out)
+    if summary.get("aborted"):
+        print(f"RUN STOPPED: {summary['aborted']}", file=out)
     print(f"evidence: {evidence_path}", file=out)
 
 
@@ -114,10 +116,14 @@ def cmd_send_fixture(args: argparse.Namespace, settings: Settings) -> int:
 
 
 def cmd_run(args: argparse.Namespace, settings: Settings) -> int:
-    from .llm import PROMPT_VERSION, ClaudeAttributeProvider
+    from .llm import PROMPT_VERSION, make_provider
 
-    model = args.model or settings.llm_model
-    provider = ClaudeAttributeProvider(model, api_key=settings.llm_api_key)
+    provider = make_provider(
+        args.provider or settings.llm_provider,
+        args.model or settings.llm_model,
+        settings.llm_api_key,
+    )
+    model = f"{provider.name}/{provider.model}"
     return _run_pipeline(args, settings, provider, PROMPT_VERSION, model)
 
 
@@ -134,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_send_fixture)
     p = sub.add_parser("run", help="full pipeline with the vision LLM")
     p.add_argument("items")
+    p.add_argument("--provider", choices=["openai", "anthropic"], help="override LLM_PROVIDER")
     p.add_argument("--model", help="override LLM_MODEL")
     p.set_defaults(func=cmd_run)
     args = parser.parse_args(argv)

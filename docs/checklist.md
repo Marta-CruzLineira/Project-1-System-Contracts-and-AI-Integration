@@ -12,7 +12,7 @@
 | 2 | Source loading and input validation | `src/garment_hs/source.py`, `validation.py`, `tests/test_source.py` |
 | 2 | Destination API client or safe mock | `mock_customs/main.py`, `src/garment_hs/destination.py`, `tests/test_mock_api.py`, `tests/test_destination.py` |
 | 2 | Test both connections without the LLM | `cli send-fixture`, `tests/test_pipeline.py`, `evidence/examples/02*` |
-| 3 | Write and test the prompt | `src/garment_hs/llm.py` (`SYSTEM_PROMPT`, `attr-v1`), `tests/test_llm.py` |
+| 3 | Write and test the prompt | `src/garment_hs/llm.py` (`SYSTEM_PROMPT`, `attr-v1`; OpenAI or Anthropic), `tests/test_llm.py` |
 | 3 | Call the LLM with only the required fields | `llm.build_messages` (images + fixed text only), `test_model_never_sees_item_data` |
 | 3 | Validate LLM output against the contract | `pipeline.parse_attributes` / `get_attributes` (1 repair call), `tests/test_llm_output.py` |
 | 3 | One end-to-end run | `cli run samples/items.json` → `evidence/examples/07_llm_testset.*` (to record with an API key) |

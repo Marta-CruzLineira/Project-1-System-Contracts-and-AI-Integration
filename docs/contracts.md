@@ -208,7 +208,7 @@ Request headers: `Content-Type: application/json`, `Authorization: Bearer <CUSTO
     "lookup_key": "knitted|t_shirt|any|cotton",
     "table_version": "3f9a0c1d2e4b",
     "prompt_version": "attr-v1",
-    "model": "claude-sonnet-5-5",
+    "model": "openai/gpt-4o",
     "input_sha256": "9c1e…"
   }
 }
@@ -247,7 +247,7 @@ Request headers: `Content-Type: application/json`, `Authorization: Bearer <CUSTO
 | Response | Meaning | Integration action |
 |---|---|---|
 | `201 Created` | New classification stored | Evidence `sent`, save `classification_id`, add `item_id` to the ledger |
-| `409 Conflict` | `item_id` already exists | Evidence `duplicate` (`DUPLICATE_ITEM`), **no retry**, add to ledger |
+| `409 Conflict` | `item_id` already exists (the **duplicate key**; the client also sends it as the `Idempotency-Key` header, which must equal `item_id`, else 422) | Evidence `duplicate` (`DUPLICATE_ITEM`), **no retry**, add to ledger |
 | `422 Unprocessable` | Body breaks the contract | Evidence `rejected` (`DESTINATION_REJECTED`), no retry. Should never happen: we validate C3 before sending. |
 | `401 / 403` | Bad credentials | `DESTINATION_AUTH`, no retry, stop the run |
 | `429`, `5xx`, timeout, connection error | Temporary | Retry up to **3** times, backoff `0.5 s × 2^n` + random jitter (0–0.25 s). Then `DESTINATION_UNAVAILABLE`. |

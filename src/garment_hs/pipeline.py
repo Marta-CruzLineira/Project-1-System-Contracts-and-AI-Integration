@@ -147,8 +147,20 @@ def run(
             llm_calls=0,
         )
 
+    abort: str | None = None  # set by a configuration error (bad key, unknown model)
     for item in loaded.valid:
         rec = item.record
+        if abort:
+            evidence.write(
+                rec.item_id,
+                "rejected",
+                "llm",
+                error_code=ErrorCode.LLM_UNAVAILABLE,
+                error_detail=f"skipped, run stopped: {abort}",
+                llm_calls=0,
+                input_sha256=item.input_sha256,
+            )
+            continue
         common = {"input_sha256": item.input_sha256}
         raw = None
         calls = 0
@@ -183,6 +195,9 @@ def run(
             log.error(
                 "item %s rejected at %s: %s - %s", rec.item_id, err.stage, err.code, err.detail
             )
+            if getattr(err, "fatal", False):
+                abort = err.detail
+                log.error("configuration error, no more LLM calls in this run: %s", err.detail)
             evidence.write(
                 rec.item_id,
                 "rejected",
@@ -240,7 +255,10 @@ def run(
                 dest.error_code,
                 dest.error_detail or "",
             )
-    return evidence.close()
+    summary = evidence.close()
+    if abort:
+        summary["aborted"] = abort
+    return summary
 
 
 def _llm_meta(provider: AttributeProvider) -> dict:

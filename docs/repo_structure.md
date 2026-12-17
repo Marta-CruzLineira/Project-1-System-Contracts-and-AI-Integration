@@ -7,7 +7,7 @@ garment-hs/
 ├── README.md
 ├── agents.md                     # rules for AI coding assistants
 ├── pyproject.toml                # deps + ruff + pytest config
-├── .env.example                  # CUSTOMS_URL, CUSTOMS_API_KEY, LLM_API_KEY (no real values)
+├── .env.example                  # CUSTOMS_URL, CUSTOMS_API_KEY, LLM_PROVIDER, LLM_API_KEY, LLM_MODEL (no real values)
 ├── .gitignore                    # .env, evidence/, samples/images/ (dataset images are not committed)
 ├── docs/
 │   ├── contracts.md              # C1 input, C2 LLM, C3 output, error codes, evidence

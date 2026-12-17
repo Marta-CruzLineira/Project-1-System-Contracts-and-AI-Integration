@@ -61,10 +61,9 @@ class FakeClient:
         )
 
 
-def test_prepare_image_strips_exif_and_downscales():
-    block = llm.prepare_image(jpeg_with_exif())
-    data = base64.standard_b64decode(block["source"]["data"])
-    assert block["source"]["media_type"] == "image/jpeg"
+def test_reencode_strips_exif_and_downscales():
+    data = base64.standard_b64decode(llm.reencode(jpeg_with_exif()))
+    assert data[:3] == b"\xff\xd8\xff"  # JPEG
     assert b"SecretCameraMaker" not in data
     with Image.open(io.BytesIO(data)) as img:
         assert max(img.size) <= llm.MAX_SIDE
@@ -138,3 +137,88 @@ def test_model_without_fallback_support_uses_plain_call():
     fake = FakeClient([json.dumps(GOOD)])
     llm.ClaudeAttributeProvider("claude-haiku-5-5", client=fake)(make_item())
     assert "fallbacks" not in fake.requests[0]
+
+
+class FakeOpenAI:
+    """Mimics openai.OpenAI: .chat.completions.create."""
+
+    def __init__(self, replies, finish_reason="stop", refusal=None, error=None):
+        self.replies = list(replies)
+        self.finish_reason = finish_reason
+        self.refusal = refusal
+        self.error = error
+        self.requests = []
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+
+    def _create(self, **kwargs):
+        self.requests.append(kwargs)
+        if self.error:
+            raise self.error
+        msg = SimpleNamespace(content=self.replies.pop(0), refusal=self.refusal)
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=msg, finish_reason=self.finish_reason)],
+            model=kwargs["model"] + "-2024-xx",
+            usage=SimpleNamespace(prompt_tokens=800, completion_tokens=40),
+        )
+
+
+class StatusError(Exception):
+    def __init__(self, status):
+        super().__init__(f"HTTP {status}")
+        self.status_code = status
+
+
+def test_openai_happy_path_and_request_shape():
+    fake = FakeOpenAI([json.dumps(GOOD)])
+    provider = llm.OpenAIAttributeProvider("gpt-4o", client=fake)
+    attrs, _, calls = get_attributes(make_item("SKU-42", "cashmere"), provider)
+    assert (attrs.garment_type, calls) == ("t_shirt", 1)
+    req = fake.requests[0]
+    assert req["messages"][0] == {"role": "system", "content": llm.SYSTEM_PROMPT}
+    assert req["response_format"] == {"type": "json_object"}
+    image = req["messages"][1]["content"][0]
+    assert image["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    sent = json.dumps(req)
+    assert "SKU-42" not in sent and "cashmere" not in sent and "tools" not in req
+    assert provider.info.served_model == "gpt-4o-2024-xx" and provider.info.input_tokens == 800
+
+
+def test_openai_repair_then_success():
+    fake = FakeOpenAI(['{"garment_type": "t_shirt"}', json.dumps(GOOD)])
+    provider = llm.OpenAIAttributeProvider("gpt-4o", client=fake)
+    _, _, calls = get_attributes(make_item(), provider)
+    assert calls == 2
+    last = fake.requests[1]["messages"]
+    assert last[-2]["role"] == "assistant" and "LLM_MISSING_FIELD" in last[-1]["content"]
+
+
+def test_openai_refusal_is_llm_unavailable():
+    fake = FakeOpenAI([None], refusal="I can't help with that.")
+    with pytest.raises(PipelineError) as exc:
+        llm.OpenAIAttributeProvider("gpt-4o", client=fake)(make_item())
+    assert exc.value.code == ErrorCode.LLM_UNAVAILABLE
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_bad_key_or_model_is_fatal(status):
+    fake = FakeOpenAI([], error=StatusError(status))
+    with pytest.raises(llm.LLMConfigError) as exc:
+        llm.OpenAIAttributeProvider("gpt-4o", client=fake)(make_item())
+    assert exc.value.fatal and exc.value.code == ErrorCode.LLM_UNAVAILABLE
+    assert "LLM_API_KEY" in exc.value.detail
+
+
+def test_server_error_is_not_fatal():
+    fake = FakeOpenAI([], error=StatusError(503))
+    with pytest.raises(PipelineError) as exc:
+        llm.OpenAIAttributeProvider("gpt-4o", client=fake)(make_item())
+    assert not getattr(exc.value, "fatal", False)
+
+
+def test_make_provider_defaults_and_unknown():
+    p = llm.make_provider("openai", api_key="sk-test")
+    assert (p.name, p.model) == ("openai", "gpt-4o")
+    p = llm.make_provider("ANTHROPIC", "claude-sonnet-5-5", api_key="x")
+    assert (p.name, p.model) == ("anthropic", "claude-sonnet-5-5")
+    with pytest.raises(llm.LLMConfigError):
+        llm.make_provider("gemini")

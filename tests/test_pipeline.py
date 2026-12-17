@@ -179,3 +179,23 @@ def test_rejected_at_input_never_calls_llm(src, tmp_path, client, table, evidenc
     run(items, calls.append, client, table, ev, ledger, prompt_version="f", model="f")
     (line,) = lines(ev)
     assert (line["error_code"], line["llm_calls"], calls) == ("UNKNOWN_FIELD", 0, [])
+
+
+def test_bad_llm_key_stops_the_run(src, tmp_path, client, table, evidence, ledger):
+    """401 on the first item: no more LLM calls, but every item still gets an evidence line."""
+    from garment_hs.llm import LLMConfigError
+
+    img = src.img("a.jpg")
+    items = src.write([{"item_id": f"T{n}", "image_paths": [img]} for n in range(3)])
+    calls = []
+
+    def provider(item):
+        calls.append(item.record.item_id)
+        raise LLMConfigError("AuthenticationError 401: invalid API key")
+
+    ev = evidence()
+    summary = run(items, provider, client, table, ev, ledger, prompt_version="f", model="f")
+    assert calls == ["T0"]
+    assert summary["error_codes"] == {"LLM_UNAVAILABLE": 3}
+    assert "401" in summary["aborted"]
+    assert [x["error_detail"].startswith("skipped") for x in lines(ev)] == [False, True, True]

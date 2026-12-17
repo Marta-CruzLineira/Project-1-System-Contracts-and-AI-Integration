@@ -4,6 +4,28 @@ Garment photos → attributes (one vision-LLM call) → HS 2022 code (lookup tab
 
 Bootcamp project: **System Contracts and AI Integration**. Read `docs/contracts.md` and `agents.md` first.
 
+## Requirements
+
+- **Python 3.11 or 3.12 recommended** (`requires-python = ">=3.11,<3.15"`, `.python-version` = 3.12). Also tested on 3.13; 3.14 is very new, so some wheels may be missing there.
+- An OpenAI API key for the LLM step (or an Anthropic key with `LLM_PROVIDER=anthropic`). Everything else runs offline.
+
+## Contracts at a glance
+
+| Point | How it is done | Where |
+|---|---|---|
+| Attributes come from the LLM | The LLM returns only `garment_type`, `construction`, `gender`, `short_description`, `confidence` (no extra fields allowed) | C2, `contracts/llm_output.schema.json`, `llm.py` |
+| HS code is mapped by code, not by the LLM | `construction + garment_type + gender + fibre_group` → `data/hs_lookup.csv` (verified against WCO HS 2022 text) | `lookup.py`, `docs/hs_verification.md` |
+| Material is an input | `declared_material` comes from the source record; the LLM never sees it and may not return it | C1, `contracts/input_record.schema.json` |
+| "Needs review" for uncertain cases | `status = needs_review` with reasons: `material_unknown`, `construction_uncertain`, `low_confidence`, `gender_unknown`, ... | C3, `lookup.py` |
+| Duplicate key | `item_id`: checked in the file and in a local ledger before the LLM; sent as `Idempotency-Key`; the destination answers 409 for a repeated `item_id` | C1 rule 1.10, `destination.py`, `mock_customs/main.py` |
+| Dataset licence | See "Dataset and licence" below | `samples/SOURCE.md` |
+
+## Dataset and licence
+
+- Test images: Hugging Face [`Marqo/KAGL`](https://huggingface.co/datasets/Marqo/KAGL), licence **MIT** as stated on the dataset card. The card says Marqo does not own the images; they originate from the Kaggle "Fashion Product Images" dataset by Param Aggarwal.
+- **The images are not committed** (`samples/images/*` is in `.gitignore`). Re-create them with `python scripts/export_hf_dataset.py --revision <sha>`; selection details in `samples/SOURCE.md`. Only `items.json`, `labels.csv` and `material_overrides.csv` are in git.
+- The 20 `declared_material` values are assumed for the test (KAGL has no fibre data).
+
 ## Status
 
 | Day | Content | State |
@@ -38,13 +60,15 @@ Evidence lands in `evidence/<run_id>.jsonl` (one line per item), `evidence/<run_
 ## Full pipeline with the vision LLM (Day 3)
 
 ```bash
-# .env: CUSTOMS_API_KEY=dev-key, LLM_API_KEY=<Anthropic API key>, LLM_MODEL=claude-opus-5-5
-# (or leave LLM_API_KEY empty and run `ant auth login`, or set ANTHROPIC_API_KEY)
+# .env: CUSTOMS_API_KEY=dev-key, LLM_PROVIDER=openai, LLM_MODEL=gpt-4o, LLM_API_KEY=<your OpenAI key>
+# (or leave LLM_API_KEY empty and set the OPENAI_API_KEY environment variable)
 python -m garment_hs.cli run samples/items.json        # add -v for debug logs
 python scripts/evaluate.py evidence/<run_id>.jsonl --out docs/results_llm.md
 ```
 
-The model gets only the re-encoded photos and the fixed prompt `attr-v1` (`src/garment_hs/llm.py`). Invalid output gets one repair call, then the item is rejected with an error code. On `claude-opus-5-5` the call uses Anthropic's server-side refusal fallback (`fallbacks: "default"`, beta), so a declined request is retried on another model; `llm_served_model` in the evidence shows which model answered.
+The model gets only the re-encoded photos and the fixed prompt `attr-v1` (`src/garment_hs/llm.py`). Invalid output gets one repair call, then the item is rejected with an error code. A wrong key or unknown model (HTTP 401/403/404) stops the run after the first item, so you do not get 37 identical failures; every item still gets an evidence line.
+
+Providers (`LLM_PROVIDER`): `openai` (default, Chat Completions with image input and JSON mode, default model `gpt-4o`) or `anthropic` (Messages API, default `claude-opus-5-5`). Both use the same prompt, contracts and repair call; `--provider` / `--model` override `.env` for one run.
 
 ## Real test set
 
