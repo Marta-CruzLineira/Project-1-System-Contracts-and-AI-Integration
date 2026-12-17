@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-12-17T17-13-27Z_f50850",
+  "outcomes": {
+    "rejected": 10,
+    "sent": 32
+  },
+  "error_codes": {
+    "INVALID_FILE_TYPE": 1,
+    "INVALID_IMAGE_COUNT": 1,
+    "MISSING_FIELD": 1,
+    "INVALID_IMAGE": 1,
+    "DUPLICATE_ITEM": 1,
+    "NOT_A_GARMENT": 5
+  },
+  "items": 42,
+  "contracts_version": "2.0",
+  "table_version": "a26bbd180033",
+  "prompt_version": "attr-v1",
+  "model": "openai/gpt-4o"
+}

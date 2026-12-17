@@ -32,7 +32,7 @@ Bootcamp project: **System Contracts and AI Integration**. Read `docs/contracts.
 |---|---|---|
 | 1 | Contracts, agents.md, success criteria, scope, flow + trust boundaries | done |
 | 2 | Source loading + input validation, mock API, retrying client, lookup, evidence, tests without LLM | done |
-| 3 | Prompt `attr-v1`, `llm.py` (the one LLM call, images re-encoded without EXIF, 1 repair call), `cli run` | done (real-model run: see below) |
+| 3 | Prompt `attr-v1`, `llm.py` (the one LLM call, images re-encoded without EXIF, 1 repair call), `cli run` | done (real run with `gpt-4o`: `docs/results_llm.md`) |
 | 4 | Tests for every failure, logs + user-facing error hints, recorded evidence (`evidence/examples/`), `scripts/evaluate.py`, agents.md update | done |
 
 ## Quick start (no LLM needed)

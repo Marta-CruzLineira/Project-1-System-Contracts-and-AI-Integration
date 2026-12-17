@@ -24,6 +24,5 @@ Evidence: `evidence/examples/04_testset_oracle_fixture.jsonl`
 
 ## Real LLM run
 
-Pending: run `python -m garment_hs.cli run samples/items.json` with an OpenAI API key (`LLM_PROVIDER=openai`), then
-`python scripts/evaluate.py evidence/<run_id>.jsonl --out docs/results_llm.md`.
-S1–S6 and S12 are only meaningful from that run.
+Done on 2026-12-17 with OpenAI `gpt-4o`: see `docs/results_llm.md` (all criteria met;
+S1 96.9 %, S2 100 %, S3 84.4 %, S4 18/18, S7 0, S8 10/10, p95 2.0 s).
